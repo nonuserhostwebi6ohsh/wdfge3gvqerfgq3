@@ -1,0 +1,22 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Ticker from '../components/Ticker.astro';
+import Instructions from '../components/Instructions.astro';
+import VerificationForm from '../components/VerificationForm.astro';
+import DomainCards from '../components/DomainCards.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout>
+  <Header />
+  <Ticker />
+  
+  <main class="min-h-screen">
+    <VerificationForm />
+    <DomainCards />
+    <Instructions />
+  </main>
+  
+  <Footer />
+</Layout>

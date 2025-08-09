@@ -1,0 +1,79 @@
+---
+import { MessageCircle, Youtube, Instagram, Twitter, Shield, FileText, Headphones } from 'lucide-astro'
+---
+
+<footer class="bg-gray-900 text-white">
+  <!-- Warning Banner -->
+  <div class="bg-red-600 py-4">
+    <div class="max-w-7xl mx-auto px-4 text-center">
+      <p class="text-white font-medium">
+        ⚠️ Always verify your Hind Game links before login. Be aware of scam & phishing links.
+      </p>
+    </div>
+  </div>
+
+  <!-- Main Footer -->
+  <div class="max-w-7xl mx-auto px-4 py-12">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <!-- Brand Section -->
+      <div class="text-center md:text-left">
+        <div class="flex justify-center mb-4">
+          <img 
+            src="/hind game official logo.webp" 
+            alt="Hind Game Official Logo" 
+            class="h-16 w-auto object-contain"
+          />
+        </div>
+        <p class="text-gray-400 text-sm leading-relaxed text-center">
+          Your trusted source for verifying official Hind Game domains. Stay safe from scams and phishing attempts.
+        </p>
+      </div>
+
+      <!-- Social Media -->
+      <div class="text-center">
+        <h4 class="text-lg font-semibold mb-4 text-gold">Follow Us</h4>
+        <div class="flex justify-center space-x-4">
+          <a href="#" class="w-10 h-10 bg-blue-500 hover:bg-blue-600 rounded-full flex items-center justify-center transition-colors">
+            <MessageCircle size={20} />
+          </a>
+          <a href="#" class="w-10 h-10 bg-red-500 hover:bg-red-600 rounded-full flex items-center justify-center transition-colors">
+            <Youtube size={20} />
+          </a>
+          <a href="#" class="w-10 h-10 bg-pink-500 hover:bg-pink-600 rounded-full flex items-center justify-center transition-colors">
+            <Instagram size={20} />
+          </a>
+          <a href="#" class="w-10 h-10 bg-blue-400 hover:bg-blue-500 rounded-full flex items-center justify-center transition-colors">
+            <Twitter size={20} />
+          </a>
+        </div>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="text-center md:text-right">
+        <h4 class="text-lg font-semibold mb-4 text-gold">Quick Links</h4>
+        <div class="space-y-2">
+          <a href="#" class="flex items-center justify-center md:justify-end space-x-2 text-gray-400 hover:text-gold transition-colors">
+            <Shield size={16} />
+            <span>Privacy Policy</span>
+          </a>
+          <a href="#" class="flex items-center justify-center md:justify-end space-x-2 text-gray-400 hover:text-gold transition-colors">
+            <FileText size={16} />
+            <span>Terms of Service</span>
+          </a>
+          <a href="#" class="flex items-center justify-center md:justify-end space-x-2 text-gray-400 hover:text-gold transition-colors">
+            <Headphones size={16} />
+            <span>Agent Support</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Bar -->
+    <div class="border-t border-gray-800 mt-8 pt-8 text-center">
+      <p class="text-gray-400 text-sm">
+        © 2024 Hind Game URL Verification. All rights reserved. 
+        <span class="text-gold">Built with security in mind.</span>
+      </p>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,86 @@
+---
+import { ExternalLink, Wifi, WifiOff } from 'lucide-astro'
+import { getOfficialDomains } from '../lib/domains'
+
+const domains = getOfficialDomains();
+---
+
+<section class="max-w-7xl mx-auto px-4 py-12">
+  <div class="text-center mb-12">
+    <h2 class="text-3xl font-display font-bold text-gray-900 dark:text-white mb-4">
+      Official Domains
+    </h2>
+    <p class="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
+      These are the verified official Hind Game domains. Always check this list before accessing any Hind Game website.
+    </p>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+    {domains.map((domain) => (
+      <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 border border-gray-200 dark:border-gray-700 hover:border-gold/50 transform hover:-translate-y-1">
+        <div class="p-6">
+          <!-- Domain Icon & Status -->
+          <div class="flex items-center justify-between mb-4">
+            <div class="w-12 h-12 bg-gradient-to-br from-gold to-yellow-600 rounded-xl flex items-center justify-center shadow-lg">
+              <span class="text-white font-bold text-lg">
+                {domain.domain.charAt(0).toUpperCase()}
+              </span>
+            </div>
+            <div class="flex items-center space-x-1">
+              {domain.status === 'online' ? (
+                <Wifi size={16} class="text-green-500" />
+              ) : (
+                <WifiOff size={16} class="text-red-500" />
+              )}
+              <span class={`text-xs font-medium ${
+                domain.status === 'online' 
+                  ? 'text-green-600 dark:text-green-400' 
+                  : 'text-red-600 dark:text-red-400'
+              }`}>
+                {domain.status}
+              </span>
+            </div>
+          </div>
+
+          <!-- Domain Name -->
+          <h3 class="font-bold text-gray-900 dark:text-white mb-2 truncate">
+            {domain.domain}
+          </h3>
+
+          <!-- Response Time -->
+          <div class="mb-4">
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gold/20 text-gold-800 dark:text-gold-200">
+              Response: {domain.response_time}ms
+            </span>
+          </div>
+
+          <!-- Visit Button -->
+          <a
+            href={`https://${domain.domain}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            class={`w-full inline-flex items-center justify-center px-4 py-2 rounded-lg font-medium transition-all ${
+              domain.status === 'online'
+                ? 'bg-gold hover:bg-yellow-500 text-black shadow-md hover:shadow-lg'
+                : 'bg-gray-300 dark:bg-gray-600 text-gray-500 dark:text-gray-400 cursor-not-allowed'
+            }`}
+            disabled={domain.status === 'offline'}
+          >
+            <ExternalLink size={16} class="mr-2" />
+            Visit Site
+          </a>
+        </div>
+      </div>
+    ))}
+  </div>
+
+  <!-- Add Domain Card (for admins) -->
+  <div class="mt-8 text-center">
+    <button class="inline-flex items-center px-6 py-3 border-2 border-dashed border-gold/50 rounded-xl text-gold hover:bg-gold/10 transition-colors">
+      <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
+      </svg>
+      Request New Domain Verification
+    </button>
+  </div>
+</section>

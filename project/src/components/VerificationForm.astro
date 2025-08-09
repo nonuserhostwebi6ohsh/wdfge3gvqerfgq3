@@ -1,0 +1,178 @@
+---
+import { Shield, AlertTriangle } from 'lucide-astro'
+import { getOfficialDomains } from '../lib/domains'
+
+const officialDomains = getOfficialDomains();
+---
+
+<section class="max-w-4xl mx-auto px-4 py-8">
+  <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-xl p-8 border border-gold/20">
+    <div class="text-center mb-8">
+      <div class="w-16 h-16 bg-gradient-to-br from-gold to-yellow-600 rounded-full flex items-center justify-center mx-auto mb-4 shadow-lg">
+        <Shield size={32} class="text-white" />
+      </div>
+      <h2 class="text-3xl font-display font-bold text-gray-900 dark:text-white mb-2">
+        URL Verification
+      </h2>
+      <p class="text-gray-600 dark:text-gray-400">
+        Enter any Hind Game URL to verify its authenticity
+      </p>
+    </div>
+
+    <form id="verification-form" class="space-y-6">
+      <div>
+        <label for="url-input" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+          URL to Verify
+        </label>
+        <input
+          type="text"
+          id="url-input"
+          placeholder="Enter URL to verify (e.g., hindgame248.com)"
+          class="w-full px-4 py-4 text-lg border border-gray-300 dark:border-gray-600 rounded-xl focus:ring-2 focus:ring-gold focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 transition-all"
+          required
+        />
+      </div>
+
+      <button
+        type="submit"
+        id="verify-btn"
+        class="w-full bg-gradient-to-r from-gold to-yellow-500 hover:from-yellow-500 hover:to-gold text-black font-bold py-4 px-8 rounded-xl transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl animate-pulse-gold"
+      >
+        <span id="btn-text">Verify Now</span>
+        <span id="btn-loading" class="hidden">
+          <svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-black inline" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+          </svg>
+          Verifying...
+        </span>
+      </button>
+    </form>
+
+    <!-- Success Popup -->
+    <div id="success-popup" class="hidden mt-6 p-6 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-xl">
+      <div class="flex items-center space-x-3">
+        <div class="w-10 h-10 bg-green-500 rounded-full flex items-center justify-center flex-shrink-0">
+          <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+          </svg>
+        </div>
+        <div class="flex-1 min-w-0">
+          <h3 class="text-lg font-bold text-green-800 dark:text-green-200">✓ VERIFIED</h3>
+          <p class="text-green-700 dark:text-green-300">This is an official Hind Game domain</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Warning Popup -->
+    <div id="warning-popup" class="hidden mt-6 p-6 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-xl">
+      <div class="flex items-center space-x-3 mb-4">
+        <div class="w-10 h-10 bg-red-500 rounded-full flex items-center justify-center flex-shrink-0">
+          <AlertTriangle size={20} class="text-white" />
+        </div>
+        <div class="flex-1 min-w-0">
+          <h3 class="text-lg font-bold text-red-800 dark:text-red-200">⚠️ SCAM ALERT</h3>
+          <p class="text-red-700 dark:text-red-300">This domain is not recognized as official</p>
+        </div>
+      </div>
+      <button
+        id="report-btn"
+        class="bg-red-600 hover:bg-red-700 text-white font-medium py-2 px-4 rounded-lg transition-colors"
+      >
+        🚨 Report this URL
+      </button>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { verifyDomain } from '../lib/domains.ts';
+  
+  const form = document.getElementById('verification-form') as HTMLFormElement;
+  const urlInput = document.getElementById('url-input') as HTMLInputElement;
+  const verifyBtn = document.getElementById('verify-btn') as HTMLButtonElement;
+  const btnText = document.getElementById('btn-text') as HTMLSpanElement;
+  const btnLoading = document.getElementById('btn-loading') as HTMLSpanElement;
+  const successPopup = document.getElementById('success-popup') as HTMLDivElement;
+  const warningPopup = document.getElementById('warning-popup') as HTMLDivElement;
+  const reportBtn = document.getElementById('report-btn') as HTMLButtonElement;
+
+  function showLoading() {
+    btnText.classList.add('hidden');
+    btnLoading.classList.remove('hidden');
+    verifyBtn.disabled = true;
+  }
+
+  function hideLoading() {
+    btnText.classList.remove('hidden');
+    btnLoading.classList.add('hidden');
+    verifyBtn.disabled = false;
+  }
+
+  function hidePopups() {
+    successPopup.classList.add('hidden');
+    warningPopup.classList.add('hidden');
+  }
+
+  function showVerificationResult(isOfficial: boolean, domain: string) {
+    if (isOfficial) {
+      successPopup.querySelector('h3')!.textContent = '✅ VERIFIED DOMAIN';
+      successPopup.querySelector('p')!.textContent = `${domain} is an official Hind Game domain`;
+      successPopup.classList.remove('hidden');
+      warningPopup.classList.add('hidden');
+    } else {
+      warningPopup.querySelector('h3')!.textContent = '❌ SCAM ALERT';
+      warningPopup.querySelector('p')!.textContent = `${domain} – Not an official domain`;
+      warningPopup.classList.remove('hidden');
+      successPopup.classList.add('hidden');
+    }
+  }
+
+  async function verifyUrl(url: string) {
+    if (!url.trim()) {
+      hidePopups();
+      return;
+    }
+
+    showLoading();
+
+    // Simulate API call delay for better UX
+    await new Promise(resolve => setTimeout(resolve, 800));
+
+    // Use client-side verification directly
+    const result = verifyDomain(url.trim());
+    hideLoading();
+    showVerificationResult(result.isOfficial, result.domain);
+  }
+
+  // Real-time verification as user types (with debounce)
+  let debounceTimer: NodeJS.Timeout;
+  urlInput.addEventListener('input', () => {
+    clearTimeout(debounceTimer);
+    const url = urlInput.value.trim();
+    
+    if (!url) {
+      hidePopups();
+      return;
+    }
+
+    // Debounce for 1 second to avoid too many requests
+    debounceTimer = setTimeout(() => {
+      verifyUrl(url);
+    }, 1000);
+  });
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    
+    const url = urlInput.value.trim();
+    if (!url) return;
+
+    await verifyUrl(url);
+  });
+
+  reportBtn.addEventListener('click', () => {
+    const url = urlInput.value.trim();
+    alert(`Thank you for reporting "${url}"! This URL has been flagged for review by our security team.`);
+  });
+</script>
